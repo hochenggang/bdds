@@ -4,12 +4,18 @@
 
 Usage::
 
+    from pathlib import Path
     from bdds import BaiduPanClient
 
     with BaiduPanClient(client_id, client_secret, app_name) as client:
-        quota = client.get_quota()
-        client.upload(Path("file.txt"), file_to=Path("/docs/file.txt"))
-        client.download(dlink, file_to=Path("output.txt"))
+        if not client.is_authenticated:
+            print(client.auth_url)
+            code = input("Enter code: ")
+            client.fetch_token(code)
+
+        q = client.quota()
+        result = client.upload(Path("file.txt"), remote_path="/docs/file.txt")
+        client.download_to_file(dlink, Path("output.txt"))
 """
 
 __version__ = "0.1.0"

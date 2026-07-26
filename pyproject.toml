@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bdds"
-version = "0.1.0"
+version = "0.2.0"
 description = "Baidu Disk SDK - 百度网盘 Python SDK"
 readme = "README.md"
 license = "MIT"
@@ -14,13 +14,14 @@ authors = [
 ]
 keywords = ["baidu", "pan", "netdisk", "sdk", "baidupan", "baidu-disk"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Internet :: WWW/HTTP",
     "Typing :: Typed",
 ]
@@ -33,10 +34,12 @@ dev = [
     "pytest>=7.0",
     "pytest-mock>=3.0",
     "responses>=0.23",
+    "build>=1.0",
+    "twine>=4.0",
 ]
 
 [project.urls]
-Homepage = "https://github.com/hochenggang"
+Homepage = "https://github.com/hochenggang/bdds"
 Repository = "https://github.com/hochenggang/bdds"
 "Bug Tracker" = "https://github.com/hochenggang/bdds/issues"
 

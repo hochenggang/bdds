@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -14,7 +15,7 @@ from .errors import BaiduPanAPIError, BaiduPanNetworkError, TokenExpiredError
 
 logger = logging.getLogger("bdds")
 
-UserAgent = "netdisk;2.2.51.6;netdisk;10.0;PC;PC;Mac OS X 10.15.7;en-US"
+_USER_AGENT = "netdisk;2.2.51.6;netdisk;10.0;PC;PC;Mac OS X 10.15.7;en-US"
 
 
 def _truncate_data(data: Any, max_len: int = 500) -> Any:
@@ -56,7 +57,7 @@ class _HttpTransport:
         adapter = HTTPAdapter(max_retries=retries)
         session.mount("http://", adapter)
         session.mount("https://", adapter)
-        session.headers.update({"User-Agent": UserAgent})
+        session.headers.update({"User-Agent": _USER_AGENT})
         return session
 
     @property

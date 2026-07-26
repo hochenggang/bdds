@@ -68,7 +68,7 @@ def upload(
         if file_size == 0:
             raise ValueError("Cannot upload empty data (0 bytes)")
         block_md5_list = _calculate_bytes_md5_blocks(file_from)
-    elif _is_generator(file_from):
+    else:
         # 生成器需要消费一次来计算大小和 MD5，缓存在内存中
         chunks: list[bytes] = []
         file_size = 0
@@ -97,8 +97,6 @@ def upload(
 
         # 将 chunks 重新组装为生成器供上传使用
         file_from = (chunk for chunk in chunks)
-    else:
-        raise TypeError(f"file_from must be Path, bytes, or Generator[bytes], got {type(file_from).__name__}")
 
     logger.info("Uploading -> %s (%d bytes)", remote_path, file_size)
 
